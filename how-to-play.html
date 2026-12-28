@@ -3,40 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="How to play Rosetta, the language puzzle game about discovering how a language works.">
+    <meta name="description" content="How to play Rosetta.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23946363'/%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle' fill='%23ddd9c6' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
-    <title>How to Play - Rosetta</title>
+    <title>How to play - Rosetta</title>
 </head>
 <body>
-<header id="nav">
+<header>
+    <p class="wordmark"><a href="index.html">rosetta</a></p>
     <nav aria-label="Main">
-        <ul>
-            <li class="title"><em><a href="index.html">rosetta</a></em></li>
-            <li><a href="how-to-play.html">how to play</a></li>
-            <li><a href="https://noanimaltesting.org">noanimaltesting.org</a></li>
-        </ul>
+        <a href="how-to-play.html">how to play</a>
+        <a href="https://noanimaltesting.org">noanimaltesting.org</a>
     </nav>
 </header>
-<main id="main" class="how-to-play">
-    <div class="container">
-        <h1>how to play</h1>
-        <div class="content">
-            <p>Rosetta is a language puzzle. You won't memorize word lists. You'll work out how a language behaves from real phrases people actually say.</p>
-            <h2>1. Observe</h2>
-            <p>Each puzzle shows a few phrases with translations, or a short conversation.</p>
-            <table class="rounded example">
-                <tr><th>phrase</th><th>translation</th></tr>
-                <tr><td>Je voudrais un café.</td><td>I would like a coffee.</td></tr>
-                <tr><td>Je voudrais un thé.</td><td>I would like a tea.</td></tr>
-            </table>
-            <h2>2. Deduce</h2>
-            <p>Look for what stays the same and what changes. Here, "Je voudrais un" stays put and only the drink changes.</p>
-            <h2>3. Apply</h2>
-            <p>Answer a question that needs the pattern. A wrong answer tells you why it doesn't work, so you can try again. There are no lives and no timers.</p>
-            <h2>4. Come back</h2>
-            <p>A different puzzle is featured each day. Use the arrows or the numbered grid to play any of the others. Your progress is kept in this browser. Missing a day costs you nothing. Share your result without spoiling the answer.</p>
-        </div>
-    </div>
+<main class="howto">
+    <h1>how to play</h1>
+    <p>You are given phrases and their translations, like so:</p>
+    <table>
+        <tr><td lang="fr">Je voudrais un café.</td><td>I would like a coffee.</td></tr>
+        <tr><td lang="fr">Je voudrais un croissant.</td><td>I would like a croissant.</td></tr>
+        <tr><td lang="fr">Je voudrais un thé et un croissant.</td><td>I would like a tea and a croissant.</td></tr>
+    </table>
+    <p>Your goal is to work out how to say something that isn’t in the list, such as “I would like a coffee and a croissant”. You don’t need to know any French. Everything you need is in the phrases.</p>
+    <p>Some puzzles are a short conversation instead, and you work out what is going on. The translation appears once you’ve got it.</p>
+    <p>If you get one wrong, you’ll see why and can try again. There’s a different puzzle each day, and all the others are listed at the bottom of the page. Your progress is saved in this browser only.</p>
+    <p><a href="index.html">Play today’s puzzle</a></p>
 </main>
 </body>
 </html>

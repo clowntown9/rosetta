@@ -50,7 +50,7 @@
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
+    if (text != null) n.textContent = String(text).replace(/"([^"]*)"/g, "“$1”").replace(/'/g, "’");
     return n;
   }
 
@@ -62,9 +62,12 @@
   function buildArchive() {
     puzzles.forEach(function (p, i) {
       var li = el("li");
-      var a = el("a", null, i + 1);
+      var a = el("a");
       a.href = "#" + (i + 1);
-      a.title = p.language + ": " + p.title;
+      a.appendChild(el("span", "num", i + 1));
+      a.appendChild(el("span", "name", p.language + ", " + p.title.charAt(0).toLowerCase() + p.title.slice(1)));
+      a.appendChild(el("span", "note"));
+      a.appendChild(el("span", "sr"));
       li.appendChild(a);
       $("archive").appendChild(li);
     });
@@ -74,11 +77,10 @@
     var today = todayIndex();
     var solved = 0;
     Array.prototype.forEach.call($("archive").querySelectorAll("a"), function (a, i) {
-      var p = puzzles[i];
       if (isSolved(i)) solved++;
-      a.className = (isSolved(i) ? "solved" : "") + (i === today ? " today" : "");
-      a.setAttribute("aria-label", "Puzzle " + (i + 1) + ", " + p.language + ": " + p.title +
-        (isSolved(i) ? ", solved" : "") + (i === today ? ", today's puzzle" : ""));
+      a.className = isSolved(i) ? "solved" : "";
+      a.querySelector(".note").textContent = i === today ? " (today)" : "";
+      a.querySelector(".sr").textContent = isSolved(i) ? ", solved" : "";
       if (i === current) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
@@ -87,19 +89,19 @@
 
   function render() {
     var p = puzzles[current];
-    $("day").textContent = (current === todayIndex() ? "today · " : "") +
-      "#" + (current + 1) + " · " + p.language + " · " + p.level;
+    $("day").textContent = (current === todayIndex() ? "today, " : "") + "no. " + (current + 1);
+    $("language").textContent = p.language;
+    $("level").textContent = p.level.toLowerCase();
     $("share-note").textContent = "";
-    $("puzzle-title").textContent = p.title;
+    $("puzzle-title").textContent = p.title.replace(/'/g, "’");
     $("prev").disabled = current === 0;
     $("next").disabled = current === puzzles.length - 1;
 
     var left = $("study");
     left.textContent = "";
-    left.appendChild(el("p", "intro", p.intro));
 
     if (p.type === "decipher") {
-      var table = el("table", "rounded");
+      var table = el("table");
       table.id = "key";
       var head = el("tr");
       head.appendChild(el("th", null, "phrase"));
@@ -115,9 +117,10 @@
     } else {
       var convo = el("div", "convo");
       p.conversation.forEach(function (line, i) {
-        var bubble = el("p", "bubble " + (i % 2 ? "them" : "me"));
-        bubble.appendChild(foreign(el("span", null, line), p));
-        convo.appendChild(bubble);
+        var said = el("p", "line");
+        said.appendChild(el("b", null, i % 2 ? "B" : "A"));
+        said.appendChild(foreign(el("span", null, line), p));
+        convo.appendChild(said);
       });
       left.appendChild(convo);
     }
@@ -149,38 +152,38 @@
     var done = progress[current];
     if (done) {
       var shown = done.solved ? correctIndex(p) : done.last;
-      showFeedback(p, shown, true);
+      showFeedback(p, shown);
       var radio = form.querySelector('input[value="' + shown + '"]');
       if (radio) radio.checked = true;
     }
     renderProgress();
   }
 
-  function showFeedback(p, idx, quiet) {
+  function showFeedback(p, idx) {
     var c = p.choices[idx];
     var fb = $("feedback");
     fb.textContent = "";
     fb.className = c.correct ? "good" : "bad";
     fb.setAttribute("role", "status");
-    fb.appendChild(el("strong", null, c.correct ? "That's it. " : "Not quite. "));
-    fb.appendChild(document.createTextNode(c.why));
+    fb.appendChild(el("strong", null, c.correct ? "Yes. " : "No. "));
+    fb.appendChild(el("span", null, c.why));
     if (c.correct) {
       fb.appendChild(el("p", "takeaway", p.takeaway));
       revealTranslation(p);
       var next = nextUnsolved();
       if (next >= 0) {
-        var a = el("a", "onward", "next unsolved puzzle →");
+        var a = el("a", "onward", "next puzzle");
         a.href = "#" + (next + 1);
         fb.appendChild(a);
       } else {
-        fb.appendChild(el("p", "takeaway", "You've solved every puzzle. Come back for new ones."));
+        fb.appendChild(el("p", "takeaway", "You've solved all " + puzzles.length + "."));
       }
-    } else if (!quiet) fb.appendChild(el("p", "takeaway", "Look at the examples again and try another."));
+    }
   }
 
   function revealTranslation(p) {
     if (!p.translation || $("study").querySelector(".gloss")) return;
-    Array.prototype.forEach.call($("study").querySelectorAll(".bubble"), function (b, i) {
+    Array.prototype.forEach.call($("study").querySelectorAll(".line"), function (b, i) {
       b.appendChild(el("span", "gloss", p.translation[i]));
     });
   }
@@ -203,7 +206,7 @@
       progress[current] = { tries: prev.tries + 1, solved: !!p.choices[idx].correct, last: idx };
       save(progress);
     }
-    showFeedback(p, idx, false);
+    showFeedback(p, idx);
     renderProgress();
   });
 
@@ -214,11 +217,12 @@
   $("share").addEventListener("click", function () {
     var d = progress[current];
     var num = current + 1;
-    var text = "Rosetta #" + num + (d && d.solved ? " ✅ solved in " + d.tries + (d.tries === 1 ? " try" : " tries") : " 🔍 still figuring it out") +
+    var text = "Rosetta no. " + num + " (" + puzzles[current].language + "): " +
+      (d && d.solved ? "solved in " + d.tries + (d.tries === 1 ? " try" : " tries") : "still working on it") +
       "\n" + location.href.split("#")[0] + "#" + num;
     var note = $("share-note");
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { note.textContent = "Copied. No spoilers."; },
+      navigator.clipboard.writeText(text).then(function () { note.textContent = "copied"; },
         function () { note.textContent = text; });
     } else {
       note.textContent = text;

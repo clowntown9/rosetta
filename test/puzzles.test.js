@@ -9,7 +9,7 @@ const puzzles = global.window.PUZZLES;
 
 puzzles.forEach((p, i) => {
   test(`#${i + 1} ${p.title}`, () => {
-    for (const key of ["title", "language", "lang", "level", "intro", "question", "takeaway"]) {
+    for (const key of ["title", "language", "lang", "level", "question", "takeaway"]) {
       assert.ok(p[key], `missing ${key}`);
     }
     assert.doesNotThrow(() => new Intl.Locale(p.lang), `bad lang tag ${p.lang}`);

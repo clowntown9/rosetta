@@ -3,57 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Rosetta: don't memorize a language, figure it out. A daily language puzzle built on deduction and real conversation.">
+    <meta name="description" content="A daily puzzle. You get a few phrases in another language and work out the next one.">
     <meta property="og:title" content="Rosetta">
-    <meta property="og:description" content="Don't memorize a language. Figure it out.">
+    <meta property="og:description" content="A daily puzzle. You get a few phrases in another language and work out the next one.">
     <meta property="og:type" content="website">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23946363'/%3E%3Ctext x='50' y='72' font-size='70' text-anchor='middle' fill='%23ddd9c6' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
-    <title>Rosetta - Don't memorize a language. Figure it out.</title>
+    <title>Rosetta</title>
 </head>
 <body>
-<header id="nav">
+<header>
+    <h1><a href="index.html">rosetta</a></h1>
     <nav aria-label="Main">
-        <ul>
-            <li class="title"><em><a href="index.html">rosetta</a></em></li>
-            <li><a href="how-to-play.html">how to play</a></li>
-            <li><a href="https://noanimaltesting.org">noanimaltesting.org</a></li>
-        </ul>
+        <a href="how-to-play.html">how to play</a>
+        <a href="https://noanimaltesting.org">noanimaltesting.org</a>
     </nav>
 </header>
-<main id="main">
-    <div class="container">
-        <section class="left" aria-label="Study">
-            <div class="title-box">
-                <h1>rosetta</h1>
-                <p class="tagline">Don't memorize a language. Figure it out.</p>
-                <div class="daybar">
-                    <button id="prev" type="button" aria-label="Previous puzzle">&lt;</button>
-                    <h2 id="day">day</h2>
-                    <button id="next" type="button" aria-label="Next puzzle">&gt;</button>
-                </div>
-            </div>
-            <div id="study"></div>
-        </section>
-        <div class="divisor" aria-hidden="true"></div>
-        <section class="right" aria-label="Puzzle">
-            <div class="passage rounded">
-                <h3 id="puzzle-title">title</h3>
-                <form id="quiz"></form>
-                <div id="feedback" aria-live="polite"></div>
-            </div>
-            <div class="meta">
-                <span id="history"></span>
-                <button id="share" type="button" class="link">share result</button>
-                <span id="share-note" aria-live="polite"></span>
-            </div>
-            <nav aria-label="All puzzles">
-                <ol id="archive"></ol>
-            </nav>
-            <noscript><p>Rosetta needs JavaScript to run the puzzles.</p></noscript>
-        </section>
-    </div>
+<main class="halves">
+    <section class="left" aria-label="Phrases">
+        <div class="daybar">
+            <button id="prev" type="button" aria-label="Previous puzzle">&lt;</button>
+            <span id="day"></span>
+            <button id="next" type="button" aria-label="Next puzzle">&gt;</button>
+        </div>
+        <h2 id="language"></h2>
+        <div id="study"></div>
+    </section>
+    <section class="right" aria-label="Puzzle">
+        <p class="kicker"><span id="puzzle-title"></span> (<span id="level"></span>)</p>
+        <form id="quiz"></form>
+        <div id="feedback" aria-live="polite"></div>
+        <p class="share">
+            <button id="share" type="button">copy result</button>
+            <span id="share-note" aria-live="polite"></span>
+        </p>
+        <noscript><p>Rosetta needs JavaScript to run the puzzles.</p></noscript>
+    </section>
 </main>
+<nav class="index" aria-label="All puzzles">
+    <p id="history"></p>
+    <ol id="archive"></ol>
+</nav>
 <script src="puzzles.js"></script>
 <script src="script.js"></script>
 </body>

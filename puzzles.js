@@ -8,12 +8,11 @@
 // Run "node --test" after editing.
 window.PUZZLES = [
   {
-    title: "At the Café",
+    title: "At the café",
     language: "French",
     lang: "fr",
     level: "Beginner",
     type: "decipher",
-    intro: "Observe the patterns, then work out how to say something new.",
     examples: [
       ["Je voudrais un café.", "I would like a coffee."],
       ["Je voudrais un croissant.", "I would like a croissant."],
@@ -25,15 +24,14 @@ window.PUZZLES = [
       { text: "Je voudrais un café et un croissant.", correct: true, why: "\"Je voudrais\" stays the same and \"et\" joins the two items." },
       { text: "Je voudrais un café avec croissant.", why: "\"avec\" means \"with\", and the article \"un\" is missing before croissant." }
     ],
-    takeaway: "\"Je voudrais …\" is a polite way to ask for anything, and \"et\" lets you keep going."
+    takeaway: "\"Je voudrais\" is what you'd say to a waiter. \"Je veux\" (I want) sounds blunt."
   },
   {
-    title: "Plans for Tonight",
+    title: "Plans for tonight",
     language: "Spanish",
     lang: "es",
     level: "Beginner",
     type: "interpret",
-    intro: "Read the conversation and figure out what happens next.",
     conversation: [
       "¿Quieres venir conmigo?",
       "Claro, ¿a qué hora?",
@@ -53,12 +51,11 @@ window.PUZZLES = [
     takeaway: "\"A las ocho\" gives the time. \"¿Te parece bien?\" asks if it suits you."
   },
   {
-    title: "Where Is It?",
+    title: "Asking the way",
     language: "German",
     lang: "de",
     level: "Beginner",
     type: "decipher",
-    intro: "Same pattern, different words.",
     examples: [
       ["Wo ist der Bahnhof?", "Where is the train station?"],
       ["Wo ist die Toilette?", "Where is the toilet?"],
@@ -70,15 +67,14 @@ window.PUZZLES = [
       { text: "Ist wo die Apotheke?", why: "The question word \"wo\" comes first, then the verb." },
       { text: "Die Apotheke wo ist?", why: "The question word comes first, then the verb, then the thing." }
     ],
-    takeaway: "\"Wo ist …?\" is your key for finding anything."
+    takeaway: "\"der\", \"die\" and \"das\" all mean \"the\". Which one you use depends on the noun."
   },
   {
-    title: "A Text from Berlin",
+    title: "Cinema",
     language: "German",
     lang: "de",
     level: "Beginner",
     type: "interpret",
-    intro: "Informal messages shorten things. Work out what's being said.",
     conversation: [
       "Hast du Lust auf Kino heute?",
       "Ja, gerne! Wann denn?",
@@ -95,15 +91,14 @@ window.PUZZLES = [
       { text: "Which film you want to watch", why: "No film is mentioned. \"Kino\" is the place, not a title." },
       { text: "Whether you are free tomorrow", why: "The first message said \"heute\", which means today." }
     ],
-    takeaway: "\"Passt das?\" is the everyday way to check a plan."
+    takeaway: "\"Passt\" on its own also works as an answer: \"that's fine\"."
   },
   {
-    title: "More Than One",
+    title: "Books and children",
     language: "Indonesian",
     lang: "id",
     level: "Beginner",
     type: "decipher",
-    intro: "Find out how this language counts past one.",
     examples: [
       ["buku", "book"],
       ["buku-buku", "books"],
@@ -115,17 +110,16 @@ window.PUZZLES = [
     choices: [
       { text: "rumah-buku", why: "\"buku\" means \"book\". Look at what gets added to \"anak\" to make \"children\"." },
       { text: "rumahs", why: "That's the English ending. None of the examples add an \"s\"." },
-      { text: "rumah-rumah", correct: true, why: "Say it twice and you have more than one." }
+      { text: "rumah-rumah", correct: true, why: "The word is said twice, like \"buku-buku\" and \"anak-anak\"." }
     ],
     takeaway: "Indonesian can make a plural by doubling the word. When the number is already clear, it stays single."
   },
   {
-    title: "Who's Doing It?",
+    title: "Reading and cooking",
     language: "Swahili",
     lang: "sw",
     level: "Beginner",
     type: "decipher",
-    intro: "One word can hold a whole sentence. Find its parts.",
     examples: [
       ["Ninasoma.", "I am reading."],
       ["Unasoma.", "You are reading."],
@@ -138,15 +132,14 @@ window.PUZZLES = [
       { text: "Anapika.", correct: true, why: "\"a-\" is she, \"-na-\" puts it in the present, and \"-pika\" is cook." },
       { text: "Anasoma.", why: "The person is right, but \"-soma\" is reading. Compare the two sentences that start with \"nina-\"." }
     ],
-    takeaway: "Who, when, what: a-na-pika. The same \"a-\" also covers \"he\"."
+    takeaway: "\"Anapika\" can also mean \"he is cooking\". Swahili uses \"a-\" for both."
   },
   {
-    title: "Vowels in Harmony",
+    title: "Two plurals",
     language: "Turkish",
     lang: "tr",
     level: "Intermediate",
     type: "decipher",
-    intro: "There are two plural endings. Something in the word decides which one.",
     examples: [
       ["ev → evler", "house → houses"],
       ["kedi → kediler", "cat → cats"],
@@ -162,12 +155,11 @@ window.PUZZLES = [
     takeaway: "The ending echoes the last vowel: -ler after e, i, ö, ü and -lar after a, ı, o, u. It's called vowel harmony."
   },
   {
-    title: "Party Tonight",
+    title: "The party",
     language: "Italian",
     lang: "it",
     level: "Beginner",
     type: "interpret",
-    intro: "Read the conversation and work out who will be there.",
     conversation: [
       "Vieni alla festa stasera?",
       "Mi piacerebbe, ma devo lavorare.",
@@ -181,18 +173,17 @@ window.PUZZLES = [
     question: "Is the second person going to the party?",
     choices: [
       { text: "Yes, after work", why: "Nothing suggests going later. The reply is \"Peccato!\", and then talk of a next time." },
-      { text: "Yes, and they're looking forward to it", why: "\"Mi piacerebbe\" sounds keen, but the \"ma\" (but) turns it around." },
-      { text: "No, they have to work", correct: true, why: "\"Devo lavorare\" means \"I have to work\". The \"ma\" before it is the polite no." }
+      { text: "Yes, and they're looking forward to it", why: "\"Mi piacerebbe\" is \"I'd like to\", but it's followed by \"ma\" (but)." },
+      { text: "No, they have to work", correct: true, why: "\"Devo lavorare\" means \"I have to work\"." }
     ],
-    takeaway: "\"Mi piacerebbe, ma …\" is a kind way to turn something down."
+    takeaway: "\"Mi piacerebbe\" is literally \"it would please me\"."
   },
   {
-    title: "Small Words, Big Jobs",
+    title: "Bread and tea",
     language: "Japanese",
     lang: "ja-Latn",
     level: "Intermediate",
     type: "decipher",
-    intro: "The little words after each noun tell you what it's doing.",
     examples: [
       ["Mizu o kudasai.", "Water, please."],
       ["Ocha o kudasai.", "Tea, please."],
@@ -208,12 +199,11 @@ window.PUZZLES = [
     takeaway: "Particles follow the noun they belong to: \"to\" joins, \"o\" marks the thing wanted, \"wa\" sets the topic."
   },
   {
-    title: "The Missing I",
+    title: "Singing",
     language: "Spanish",
     lang: "es",
     level: "Beginner",
     type: "decipher",
-    intro: "There's no separate word for \"I\" or \"you\" here. So where did it go?",
     examples: [
       ["Hablo español.", "I speak Spanish."],
       ["Hablas español.", "You speak Spanish."],
@@ -228,12 +218,11 @@ window.PUZZLES = [
     takeaway: "Spanish verbs carry the person in their ending, so \"I\" and \"you\" are often left out."
   },
   {
-    title: "One More Slice?",
+    title: "Cake",
     language: "French",
     lang: "fr",
     level: "Intermediate",
     type: "interpret",
-    intro: "An offer, an answer, and an opportunity.",
     conversation: [
       "Tu veux encore du gâteau ?",
       "Non merci, je n'en peux plus.",
@@ -250,15 +239,14 @@ window.PUZZLES = [
       { text: "They've had enough", correct: true, why: "\"Je n'en peux plus\" is literally \"I can't any more\". After cake, that means full." },
       { text: "There's no cake left", why: "The last person is about to eat \"ta part\", your share, so there is some left." }
     ],
-    takeaway: "\"Je n'en peux plus\" means you've reached your limit, whether with cake or with a long day."
+    takeaway: "People also say \"je n'en peux plus\" when they're exhausted or fed up."
   },
   {
-    title: "Who Loves Whom?",
+    title: "The girl and the farmer",
     language: "Latin",
     lang: "la",
     level: "Intermediate",
     type: "decipher",
-    intro: "Word order won't help you here. Watch the endings.",
     examples: [
       ["Puella agricolam amat.", "The girl loves the farmer."],
       ["Agricola puellam amat.", "The farmer loves the girl."],
@@ -270,15 +258,14 @@ window.PUZZLES = [
       { text: "Regina puella amat.", why: "Neither noun has \"-m\", so nothing marks who is being loved." },
       { text: "Puellam regina amat.", correct: true, why: "\"-m\" marks the one who is loved. That's the girl, even though she comes first." }
     ],
-    takeaway: "Latin marks roles with endings, which leaves word order free for emphasis."
+    takeaway: "Latin usually puts the verb last, but the nouns can go in either order."
   },
   {
-    title: "The Opposite Machine",
+    title: "Opposites",
     language: "Esperanto",
     lang: "eo",
     level: "Beginner",
     type: "decipher",
-    intro: "Learn one word, get another for free.",
     examples: [
       ["bona", "good"],
       ["malbona", "bad"],
@@ -295,12 +282,11 @@ window.PUZZLES = [
     takeaway: "In Esperanto \"mal-\" only means \"opposite\". It doesn't mean \"bad\" as it does in Spanish or French."
   },
   {
-    title: "Stuck",
+    title: "Traffic",
     language: "Portuguese",
     lang: "pt-BR",
     level: "Intermediate",
     type: "interpret",
-    intro: "Two people are meeting up. Work out who is where.",
     conversation: [
       "Oi! Cadê você?",
       "Estou preso no trânsito. Chego em dez minutos.",
@@ -320,12 +306,11 @@ window.PUZZLES = [
     takeaway: "\"Acabei de …\" is how you say you've just done something."
   },
   {
-    title: "In and Out",
+    title: "House and car",
     language: "Finnish",
     lang: "fi",
     level: "Beginner",
     type: "decipher",
-    intro: "English uses separate words for this. Finnish doesn't.",
     examples: [
       ["talo", "house"],
       ["talossa", "in the house"],
@@ -337,17 +322,16 @@ window.PUZZLES = [
     choices: [
       { text: "talossa", why: "\"-ssa\" keeps you inside, as in \"autossa\"." },
       { text: "autosta", why: "The ending is right, but you're climbing out of a car." },
-      { text: "talosta", correct: true, why: "\"-ssa\" is in, \"-sta\" is out of. The ending does the work of a preposition." }
+      { text: "talosta", correct: true, why: "\"-ssa\" is \"in\" and \"-sta\" is \"out of\"." }
     ],
     takeaway: "Finnish puts \"in\" and \"out of\" on the end of the noun."
   },
   {
-    title: "Just Add Ma",
+    title: "Yes or no",
     language: "Mandarin",
     lang: "zh-Latn-pinyin",
     level: "Beginner",
     type: "decipher",
-    intro: "Turn a statement into a question without moving a thing.",
     examples: [
       ["Nǐ shì lǎoshī.", "You are a teacher."],
       ["Nǐ shì lǎoshī ma?", "Are you a teacher?"],
@@ -362,12 +346,11 @@ window.PUZZLES = [
     takeaway: "Statement + \"ma\" = yes-or-no question. The spoken \"tā\" can mean she or he."
   },
   {
-    title: "Rain Check",
+    title: "Tomorrow's plans",
     language: "Dutch",
     lang: "nl",
     level: "Beginner",
     type: "interpret",
-    intro: "Say the words out loud. Some may sound familiar.",
     conversation: [
       "Zullen we morgen fietsen?",
       "Het gaat regenen, zeggen ze.",
@@ -384,15 +367,14 @@ window.PUZZLES = [
       { text: "Cycle to the museum in the rain", why: "\"Dan\" (then) changes the plan because of the rain, and the last line doesn't mention cycling." },
       { text: "Stay at home and wait", why: "\"gaan we naar\" means \"we go to\", so they're heading out." }
     ],
-    takeaway: "Dutch and English are close relatives. Trust a familiar sound, then check it against the context."
+    takeaway: "\"fietsen\" is to cycle, from \"fiets\", a bicycle."
   },
   {
-    title: "The Verb That Splits",
+    title: "Seven o'clock",
     language: "German",
     lang: "de",
     level: "Advanced",
     type: "decipher",
-    intro: "Some verbs come apart. Work out when they come back together.",
     examples: [
       ["Ich stehe um sieben auf.", "I get up at seven."],
       ["Ich muss um sieben aufstehen.", "I have to get up at seven."],
@@ -407,12 +389,11 @@ window.PUZZLES = [
     takeaway: "Separable verbs split when they are the main verb and rejoin after words like \"muss\"."
   },
   {
-    title: "Matching Pairs",
+    title: "Big books",
     language: "Swahili",
     lang: "sw",
     level: "Advanced",
     type: "decipher",
-    intro: "When one word changes, look at what its neighbor does.",
     examples: [
       ["kitabu kikubwa", "big book"],
       ["vitabu vikubwa", "big books"],
@@ -427,12 +408,11 @@ window.PUZZLES = [
     takeaway: "Swahili nouns belong to classes, and the words describing them take a matching prefix."
   },
   {
-    title: "No Wine for Me",
+    title: "Wine",
     language: "Spanish",
     lang: "es",
     level: "Intermediate",
     type: "interpret",
-    intro: "One word here looks like English. Be suspicious.",
     conversation: [
       "¿No quieres vino?",
       "No puedo, estoy embarazada.",
@@ -446,9 +426,9 @@ window.PUZZLES = [
     question: "Why isn't the second person drinking?",
     choices: [
       { text: "She's pregnant", correct: true, why: "\"Embarazada\" means pregnant, which explains the \"Enhorabuena!\" (congratulations)." },
-      { text: "She's embarrassed", why: "That's the trap. Would you congratulate someone for being embarrassed and ask when?" },
+      { text: "She's embarrassed", why: "It looks like \"embarrassed\", but then the friend wouldn't say congratulations." },
       { text: "She has to drive", why: "Nothing mentions driving, and \"¿Para cuándo?\" (for when?) wouldn't follow." }
     ],
-    takeaway: "A word that looks familiar can mislead you. The replies around it will tell you the truth."
+    takeaway: "To say you're embarrassed, use \"me da vergüenza\"."
   }
 ];
