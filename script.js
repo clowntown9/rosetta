@@ -18,11 +18,34 @@
     var now = new Date();
     var utc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     var days = Math.floor((utc - EPOCH) / 86400000);
-    return Math.max(0, Math.min(days, puzzles.length - 1));
+    return Math.max(0, days) % puzzles.length;
+  }
+
+  // Each puzzle has its own address: #7 is the seventh. Anything else means today's.
+  function indexFromHash() {
+    var m = /^#([1-9]\d*)$/.exec(location.hash);
+    return m && m[1] <= puzzles.length ? m[1] - 1 : todayIndex();
+  }
+
+  function go(i) { location.hash = "#" + (i + 1); }
+
+  function isSolved(i) { return !!(progress[i] && progress[i].solved); }
+
+  function correctIndex(p) {
+    return p.choices.findIndex(function (c) { return c.correct; });
+  }
+
+  // The next unsolved puzzle after this one, wrapping round; -1 when all are solved.
+  function nextUnsolved() {
+    for (var step = 1; step < puzzles.length; step++) {
+      var i = (current + step) % puzzles.length;
+      if (!isSolved(i)) return i;
+    }
+    return -1;
   }
 
   var progress = load();
-  var current = todayIndex();
+  var current = indexFromHash();
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -31,10 +54,42 @@
     return n;
   }
 
+  function foreign(node, p) {
+    node.lang = p.lang;
+    return node;
+  }
+
+  function buildArchive() {
+    puzzles.forEach(function (p, i) {
+      var li = el("li");
+      var a = el("a", null, i + 1);
+      a.href = "#" + (i + 1);
+      a.title = p.language + ": " + p.title;
+      li.appendChild(a);
+      $("archive").appendChild(li);
+    });
+  }
+
+  function renderProgress() {
+    var today = todayIndex();
+    var solved = 0;
+    Array.prototype.forEach.call($("archive").querySelectorAll("a"), function (a, i) {
+      var p = puzzles[i];
+      if (isSolved(i)) solved++;
+      a.className = (isSolved(i) ? "solved" : "") + (i === today ? " today" : "");
+      a.setAttribute("aria-label", "Puzzle " + (i + 1) + ", " + p.language + ": " + p.title +
+        (isSolved(i) ? ", solved" : "") + (i === today ? ", today's puzzle" : ""));
+      if (i === current) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    $("history").textContent = solved + " of " + puzzles.length + " solved";
+  }
+
   function render() {
     var p = puzzles[current];
-    var num = ("000000" + (current + 1)).slice(-6);
-    $("day").textContent = "day #" + num + " · " + p.language + " · " + p.level;
+    $("day").textContent = (current === todayIndex() ? "today · " : "") +
+      "#" + (current + 1) + " · " + p.language + " · " + p.level;
+    $("share-note").textContent = "";
     $("puzzle-title").textContent = p.title;
     $("prev").disabled = current === 0;
     $("next").disabled = current === puzzles.length - 1;
@@ -52,7 +107,7 @@
       table.appendChild(head);
       p.examples.forEach(function (row) {
         var tr = el("tr");
-        tr.appendChild(el("td", null, row[0]));
+        tr.appendChild(foreign(el("td", null, row[0]), p));
         tr.appendChild(el("td", null, row[1]));
         table.appendChild(tr);
       });
@@ -60,7 +115,9 @@
     } else {
       var convo = el("div", "convo");
       p.conversation.forEach(function (line, i) {
-        convo.appendChild(el("p", "bubble " + (i % 2 ? "them" : "me"), line));
+        var bubble = el("p", "bubble " + (i % 2 ? "them" : "me"));
+        bubble.appendChild(foreign(el("span", null, line), p));
+        convo.appendChild(bubble);
       });
       left.appendChild(convo);
     }
@@ -76,7 +133,8 @@
       input.name = "answer";
       input.value = i;
       label.appendChild(input);
-      label.appendChild(el("span", null, c.text));
+      var text = el("span", null, c.text);
+      label.appendChild(p.type === "decipher" ? foreign(text, p) : text);
       fs.appendChild(label);
     });
     form.appendChild(fs);
@@ -90,13 +148,12 @@
 
     var done = progress[current];
     if (done) {
-      showFeedback(p, done.last, true);
-      var radio = form.querySelector('input[value="' + done.last + '"]');
+      var shown = done.solved ? correctIndex(p) : done.last;
+      showFeedback(p, shown, true);
+      var radio = form.querySelector('input[value="' + shown + '"]');
       if (radio) radio.checked = true;
     }
-    $("history").textContent = Object.keys(progress).filter(function (k) {
-      return progress[k].solved;
-    }).length + " of " + puzzles.length + " solved";
+    renderProgress();
   }
 
   function showFeedback(p, idx, quiet) {
@@ -107,8 +164,25 @@
     fb.setAttribute("role", "status");
     fb.appendChild(el("strong", null, c.correct ? "That's it. " : "Not quite. "));
     fb.appendChild(document.createTextNode(c.why));
-    if (c.correct) fb.appendChild(el("p", "takeaway", p.takeaway));
-    else if (!quiet) fb.appendChild(el("p", "takeaway", "Look at the examples again and try another."));
+    if (c.correct) {
+      fb.appendChild(el("p", "takeaway", p.takeaway));
+      revealTranslation(p);
+      var next = nextUnsolved();
+      if (next >= 0) {
+        var a = el("a", "onward", "next unsolved puzzle →");
+        a.href = "#" + (next + 1);
+        fb.appendChild(a);
+      } else {
+        fb.appendChild(el("p", "takeaway", "You've solved every puzzle. Come back for new ones."));
+      }
+    } else if (!quiet) fb.appendChild(el("p", "takeaway", "Look at the examples again and try another."));
+  }
+
+  function revealTranslation(p) {
+    if (!p.translation || $("study").querySelector(".gloss")) return;
+    Array.prototype.forEach.call($("study").querySelectorAll(".bubble"), function (b, i) {
+      b.appendChild(el("span", "gloss", p.translation[i]));
+    });
   }
 
   $("quiz").addEventListener("submit", function (e) {
@@ -123,25 +197,25 @@
     var idx = Number(sel.value);
     var p = puzzles[current];
     var prev = progress[current] || { tries: 0, solved: false };
-    progress[current] = {
-      tries: prev.tries + 1,
-      solved: prev.solved || !!p.choices[idx].correct,
-      last: idx
-    };
-    save(progress);
+    // Once solved, the result is final: trying other answers is just exploring.
+    // Checking the same wrong answer again isn't a new try either.
+    if (!prev.solved && prev.last !== idx) {
+      progress[current] = { tries: prev.tries + 1, solved: !!p.choices[idx].correct, last: idx };
+      save(progress);
+    }
     showFeedback(p, idx, false);
-    $("history").textContent = Object.keys(progress).filter(function (k) {
-      return progress[k].solved;
-    }).length + " of " + puzzles.length + " solved";
+    renderProgress();
   });
 
-  $("prev").addEventListener("click", function () { if (current > 0) { current--; render(); } });
-  $("next").addEventListener("click", function () { if (current < puzzles.length - 1) { current++; render(); } });
+  $("prev").addEventListener("click", function () { if (current > 0) go(current - 1); });
+  $("next").addEventListener("click", function () { if (current < puzzles.length - 1) go(current + 1); });
+  window.addEventListener("hashchange", function () { current = indexFromHash(); render(); });
 
   $("share").addEventListener("click", function () {
     var d = progress[current];
     var num = current + 1;
-    var text = "Rosetta #" + num + (d && d.solved ? " ✅ solved in " + d.tries + (d.tries === 1 ? " try" : " tries") : " 🔍 still figuring it out");
+    var text = "Rosetta #" + num + (d && d.solved ? " ✅ solved in " + d.tries + (d.tries === 1 ? " try" : " tries") : " 🔍 still figuring it out") +
+      "\n" + location.href.split("#")[0] + "#" + num;
     var note = $("share-note");
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { note.textContent = "Copied. No spoilers."; },
@@ -151,5 +225,8 @@
     }
   });
 
-  if (puzzles.length) render();
+  if (puzzles.length) {
+    buildArchive();
+    render();
+  }
 })();

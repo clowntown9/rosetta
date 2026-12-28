@@ -1,6 +1,7 @@
 :root {
     --main-color: #946363;
     --main-color-transparent: rgb(148 99 99 / 18%);
+    --main-dark: #6f4444;
     --secondary-color: #ddd9c6;
     --tertiary-color: #639494;
     --ink: #2b2220;
@@ -46,7 +47,7 @@ h3 { font-size: 1.5rem; text-align: center; margin-bottom: 1rem; }
 .intro { margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; }
 
 table { border-collapse: separate; border-spacing: 0 10px; width: 100%; }
-th { color: var(--main-color); text-align: center; }
+th { color: var(--main-dark); text-align: center; }
 td { padding: 0.8rem 1rem; text-align: center; background: var(--main-color-transparent); }
 td:first-child { border-radius: 8px 0 0 8px; }
 td:last-child { border-radius: 0 8px 8px 0; }
@@ -54,6 +55,8 @@ td:last-child { border-radius: 0 8px 8px 0; }
 .convo { display: flex; flex-direction: column; gap: 0.6rem; }
 .bubble { padding: 0.7rem 1rem; border-radius: 14px; max-width: 85%; background: var(--main-color-transparent); }
 .bubble.them { align-self: flex-end; background: rgb(99 148 148 / 25%); }
+
+.gloss { display: block; margin-top: 0.2rem; font-size: 0.85rem; font-style: italic; }
 
 .passage { padding: 1.5rem; }
 fieldset { border: 0; }
@@ -78,8 +81,21 @@ legend { font-size: 1.15rem; margin-bottom: 1rem; }
 #feedback.bad { border-color: var(--bad); }
 .takeaway { margin-top: 0.5rem; font-style: italic; }
 
+.onward { display: inline-block; margin-top: 0.6rem; text-decoration: underline; color: var(--main-dark); }
+
 .meta { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1rem; font-size: 0.9rem; }
-.link { text-decoration: underline; color: var(--main-color); }
+.link { text-decoration: underline; color: var(--main-dark); }
+
+#archive { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; list-style: none; }
+#archive a {
+    display: grid; place-items: center; width: 2.4rem; height: 2.4rem;
+    border: 2px solid transparent; border-radius: 8px;
+    background: var(--main-color-transparent); font-size: 0.9rem;
+}
+#archive a:hover { border-color: var(--tertiary-color); }
+#archive .solved { background: var(--good); color: #fff; }
+#archive .today { text-decoration: underline; font-weight: bold; }
+#archive [aria-current] { border-color: var(--ink); }
 
 .how-to-play .container { flex-direction: column; align-items: center; }
 .how-to-play .content { max-width: 40rem; }
